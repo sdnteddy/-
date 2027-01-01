@@ -9,18 +9,18 @@
 <link id="fonts" rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
 <link rel="stylesheet" href="style.css">
 <link rel="preload" href="three.min.js" as="script">
-<link rel="modulepreload" href="js/main.js">
-<link rel="modulepreload" href="js/canvas.js">
-<link rel="modulepreload" href="js/textures.js">
-<link rel="modulepreload" href="js/stage.js">
-<link rel="modulepreload" href="js/pages.js">
-<link rel="modulepreload" href="js/page-art.js">
-<link rel="modulepreload" href="js/book.js">
-<link rel="modulepreload" href="js/bear.js">
-<link rel="modulepreload" href="js/signature.js">
-<link rel="modulepreload" href="js/controller.js">
-<link rel="modulepreload" href="js/closing.js">
-<link rel="modulepreload" href="js/reader.js">
+<link rel="modulepreload" href="main.js">
+<link rel="modulepreload" href="canvas.js">
+<link rel="modulepreload" href="textures.js">
+<link rel="modulepreload" href="stage.js">
+<link rel="modulepreload" href="pages.js">
+<link rel="modulepreload" href="page-art.js">
+<link rel="modulepreload" href="book.js">
+<link rel="modulepreload" href="bear.js">
+<link rel="modulepreload" href="signature.js">
+<link rel="modulepreload" href="controller.js">
+<link rel="modulepreload" href="closing.js">
+<link rel="modulepreload" href="reader.js">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -28,6 +28,6 @@
 <div id="status" role="status">Loading…</div>
 <button id="readClearlyBtn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zv14"/></svg>Read Clearly</button>
 <div id="readerModal" role="dialog" aria-modal="true" aria-label="Reader"><div id="sheet"><button id="x" class="glass" aria-label="Close">×</button><div id="body" aria-live="polite"></div><nav><button id="prev" class="glass">← Previous</button><button id="next" class="glass">Next →</button></nav></div></div>
-<script type="module" src="js/main.js" onerror="document.getElementById('status').textContent='The book could not load. Check your connection and refresh.'"></script>
+<script type="module" src="main.js" onerror="document.getElementById('status').textContent='The book could not load. Check your connection and refresh.'"></script>
 </body>
 </html>

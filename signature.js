@@ -113,7 +113,7 @@ export function addSignature(book, invalidate) {
     book.blank.material = Object.assign(pageMat(crisp(tex(ec, 1))), { normalMap: linear(tex(dn)), bumpScale: .03 });
   }
 
-  /** ./signature.webp first; the small copy in assets/ if it is missing or unreadable. */
+  /** ./signature.webp first; the small copy next to it if it is missing or unreadable. */
   const load = ([src, ...rest]) => {
     if (!src) return;
     const img = new Image();
@@ -130,5 +130,5 @@ export function addSignature(book, invalidate) {
     img.onerror = () => fail();
     img.src = src;
   };
-  load(['./signature.webp', './assets/signature-fallback.png']);
+  load(['./signature.webp', './signature-fallback.png']);
 }

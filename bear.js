@@ -57,8 +57,8 @@ function buildBear(bearImg, book, invalidate) {
   invalidate();
 }
 
-/** ./teddy.webp first; the small copy in assets/ if it is missing or unreadable. */
-export function loadBear(book, invalidate, sources = ['./teddy.webp', './assets/teddy-fallback.webp']) {
+/** ./teddy.webp first; the small copy next to it if it is missing or unreadable. */
+export function loadBear(book, invalidate, sources = ['./teddy.webp', './teddy-fallback.webp']) {
   const [src, ...rest] = sources;
   if (!src) return;
   const next = () => loadBear(book, invalidate, rest);
