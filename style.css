@@ -1,0 +1,63 @@
+* { margin: 0; box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
+body { background: #0b0a0c; overflow: hidden; font-family: 'IBM Plex Sans Arabic', sans-serif }
+
+/* The canvas follows the layout viewport, so pinch-zoom never resizes the scene. */
+canvas#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none }
+
+/* Invisible probe: lets the script read the safe-area insets. */
+#safeArea { position: fixed; inset: 0; visibility: hidden; pointer-events: none;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) }
+
+#status { position: fixed; left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right));
+  top: calc(16px + env(safe-area-inset-top)); text-align: center; color: #fbf6ec; font-size: 15px; pointer-events: none; z-index: 2 }
+
+button { font: 600 15px 'IBM Plex Sans Arabic', sans-serif; cursor: pointer; display: flex; gap: 8px; align-items: center; touch-action: manipulation }
+button:focus-visible { outline: 2px solid #c89a5b; outline-offset: 2px }
+
+#readClearlyBtn { position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: calc(16px + env(safe-area-inset-bottom));
+  padding: 13px 22px; border-radius: 99px; background: rgba(255,255,255,.12);
+  -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255,255,255,.28); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 12px 30px rgba(0,0,0,.45);
+  color: #fbf6ec; -webkit-tap-highlight-color: transparent; transition: transform .35s cubic-bezier(.34,1.56,.64,1) }
+#readClearlyBtn:active, .glass:active { transform: scale(.95) }
+
+#readerModal { position: fixed; inset: 0; background: rgba(8,6,5,.55);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); display: flex; align-items: center; justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)) }
+#readerModal, #readClearlyBtn { display: none !important }
+#readerModal.is-visible, #readClearlyBtn.is-visible { display: flex !important }
+
+#sheet { position: relative; display: flex; flex-direction: column; width: min(560px, 100%); height: min(780px, 100%);
+  border-radius: 10px; color: #2A1A0E; background: url("assets/paper-noise.svg"), #F5E8CE;
+  box-shadow: inset 0 0 55px rgba(128,80,34,.45), inset 0 0 8px rgba(96,56,22,.45), 0 30px 70px rgba(0,0,0,.6);
+  animation: rise .45s cubic-bezier(.2,.9,.3,1.15) }
+@keyframes rise { from { opacity: 0; transform: translateY(22px) scale(.97) } }
+
+.glass { border: 1px solid rgba(255,255,255,.7); background: rgba(255,255,255,.28);
+  -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: inset 0 1px 0 #fff9, 0 3px 10px rgba(80,45,15,.22); color: #2A1A0E; border-radius: 99px;
+  justify-content: center; transition: transform .35s cubic-bezier(.34,1.56,.64,1) }
+
+#x { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; font-size: 26px; font-weight: 400; z-index: 1 }
+#body { flex: 1; overflow: auto; padding: 62px 28px 20px; text-align: center; overscroll-behavior: contain }
+h2 { font: 400 15px 'IBM Plex Sans Arabic', sans-serif; color: #7a5530 }
+h2 b { display: block; font: 700 30px 'Amiri', serif; color: #2A1A0E; margin-top: 2px; overflow-wrap: anywhere }
+.orn { display: flex; align-items: center; gap: 10px; width: 60%; margin: 12px auto 18px; color: #9a6b39; font-size: 12px }
+.orn:before, .orn:after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #9a6b39, transparent) }
+#body p { white-space: pre-line; font: 400 23px/1.9 'Amiri', serif; unicode-bidi: plaintext; overflow-wrap: anywhere }
+.snap { display: block; width: min(300px, 94%); height: auto; margin: 14px auto 0; transform: rotate(-2.5deg) }
+nav { display: flex; justify-content: space-between; padding: 10px 16px 16px }
+nav button { padding: 9px 18px }
+nav button:disabled { opacity: .3; cursor: default; transform: none }
+
+/* Breakpoints: below 600px (above), 600-1023px, 1024px and up. */
+@media (min-width: 600px) and (min-height: 600px) {
+  #sheet { width: min(620px, 100%); height: min(860px, 100%) }
+  #body { padding-left: 44px; padding-right: 44px }
+  #body p { font-size: 25px }
+  h2 b { font-size: 33px }
+}
+@media (min-width: 1024px) and (min-height: 600px) {
+  #sheet { width: min(660px, 100%); height: min(880px, 100%) }
+}
+@media (prefers-reduced-motion: reduce) { #sheet { animation: none } }

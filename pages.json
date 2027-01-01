@@ -1,0 +1,23 @@
+[
+  {
+    "_guide": {
+      "title": "Write the page title here",
+      "text": "Write the page text here and use \\n for a new line. With a photo, keep it to 5 short lines.",
+      "image": "A photo uploaded next to index.html, such as ./1.jpg, or leave it \"\""
+    },
+    "title": "First page title",
+    "text": "This is the first line\nand this is the second line",
+    "image": "./1.jpg"
+  },
+  {
+    "_guide": "To add a page: copy one whole block from { to }, and put a comma between blocks.",
+    "title": "A page with a photo",
+    "text": "Write anything you like here",
+    "image": "./2.jpg"
+  },
+  {
+    "title": "A text-only page",
+    "text": "A page without a photo\nWrite anything you like here",
+    "image": ""
+  }
+]
